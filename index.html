@@ -1,1 +1,82 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySmart Tools</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fc;
+  color: #172554;
+}
+header {
+  background: #173b85;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+main {
+  max-width: 700px;
+  margin: 35px auto;
+  padding: 20px;
+}
+.tool {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+input, button {
+  padding: 12px;
+  margin: 6px 0;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  font-size: 16px;
+}
+input { border: 1px solid #ccd5e5; }
+button {
+  background: #2455b5;
+  color: white;
+  border: none;
+}
+#result { font-weight: bold; }
+</style>
+</head>
+<body>
+<header>
+  <h1>StudySmart Tools</h1>
+  <p>Free and useful tools for every student.</p>
+</header>
+<main>
+  <section class="tool">
+    <h2>Percentage Calculator</h2>
+    <p>Calculate your exam percentage instantly.</p>
+    <input id="marks" type="number" placeholder="Marks obtained">
+    <input id="total" type="number" placeholder="Total marks">
+    <button onclick="calculate()">Calculate</button>
+    <p id="result"></p>
+  </section>
+</main>
+<script>
+function calculate() {
+  const m = document.getElementById("marks").value;
+  const t = document.getElementById("total").value;
+  const result = document.getElementById("result");
+
+  if (m === "" || t === "" || Number(t) <= 0 ||
+      Number(m) < 0 || Number(m) > Number(t)) {
+    result.textContent = "Enter valid marks.";
+    return;
+  }
+
+  result.textContent = "Your percentage is " +
+    (Number(m) / Number(t) * 100).toFixed(2) + "%";
+}
+</script>
+</body>
+  </html>
+
